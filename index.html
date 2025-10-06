@@ -1,0 +1,217 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HealthTrack — Patient Wellness Dashboard</title>
+  <meta name="description" content="Patient wellness dashboard: vitals, appointments, prescriptions and profile." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main</a>
+
+  <div class="container" aria-describedby="dashboard-desc">
+
+    <aside class="site-nav" aria-label="Primary">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div>
+          <h1 style="margin:0;font-size:16px">HealthTrack</h1>
+          <div class="small-muted" style="margin-top:4px;font-size:13px">Patient Dashboard</div>
+        </div>
+      </div>
+
+
+  <nav class="primary" aria-label="Main navigation">
+    <a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a>
+    <a href="#appointments"><i class="fa-solid fa-calendar-check"></i>Appointments</a>
+    <a href="#prescriptions"><i class="fa-solid fa-pills"></i>Prescriptions</a>
+    <a href="#reports"><i class="fa-solid fa-file-medical"></i>Reports</a>
+    <a href="#settings"><i class="fa-solid fa-gear"></i>Settings</a>
+  </nav>
+
+  <div class="sidebar-meta">
+    <div style="font-weight:700">Patient ID: PT-00421</div>
+    <div style="margin-top:6px">Last visit: Sept 26, 2025</div>
+  </div>
+</aside>
+
+
+<main id="main-content" role="main">
+  <header class="app-header" aria-label="Header">
+    <div class="search" role="search">
+      <label for="q" class="small-muted" style="display:none">Search records</label>
+      <input id="q" type="search" placeholder="Search patient, doctor, medication..." />
+    </div>
+
+    <div class="profile-area" aria-hidden="false">
+      <div style="text-align:right">
+        <div style="font-weight:700">Ahamed</div>
+        <div class="small-muted">View profile</div>
+      </div>
+
+      <div class="notif" aria-live="polite" aria-atomic="true">
+        <button aria-label="Notifications" title="Notifications" style="background:none;border:0;padding:8px;border-radius:8px;cursor:pointer">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        </button>
+        <span class="badge" aria-hidden="true">2</span>
+      </div>
+
+      <img src="https://media.licdn.com/dms/image/v2/D5603AQGFM0NCuUkwEA/profile-displayphoto-shrink_400_400/B56ZjK8V5uHUAo-/0/1755751474014?e=1762387200&v=beta&t=gP6saq0_5kY-WEz9DpicZd0HgJRQQPZLMl0WnIE17GQ" alt="Patient photo">
+    </div>
+  </header>
+
+  <p id="dashboard-desc" style="margin:6px 0 12px 0;color:var(--muted)">Overview of patient vitals, upcoming appointments, prescriptions and profile information.</p>
+
+
+  <section id="overview" class="metrics" aria-label="Health metrics">
+    <article class="metric" aria-labelledby="hr">
+      <div class="left">
+        <div id="hr" class="title">Heart Rate</div>
+        <div class="value">78 <span style="font-size:13px;color:var(--muted);font-weight:600">bpm</span></div>
+        <div class="note">Resting</div>
+      </div>
+      <div class="icon m-heart" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+    </article>
+
+    <article class="metric" aria-labelledby="bp">
+      <div class="left">
+        <div id="bp" class="title">Blood Pressure</div>
+        <div class="value">120/78 <span style="font-size:13px;color:var(--muted);font-weight:600">mmHg</span></div>
+        <div class="note">Last checked Oct 2, 2025</div>
+      </div>
+      <div class="icon m-bp" aria-hidden="true"><i class="fa-solid fa-tachometer-alt"></i></div>
+    </article>
+
+    <article class="metric" aria-labelledby="oxy">
+      <div class="left">
+        <div id="oxy" class="title">Oxygen Level</div>
+        <div class="value">98 <span style="font-size:13px;color:var(--muted);font-weight:600">%</span></div>
+        <div class="note">Good</div>
+      </div>
+      <div class="icon m-oxy" aria-hidden="true"><i class="fa-solid fa-lungs"></i></div>
+    </article>
+
+    <article class="metric" aria-labelledby="bmi">
+      <div class="left">
+        <div id="bmi" class="title">BMI</div>
+        <div class="value">23.1</div>
+        <div class="note">Normal</div>
+      </div>
+      <div class="icon m-bmi" aria-hidden="true"><i class="fa-solid fa-weight-scale"></i></div>
+    </article>
+  </section>
+
+  <section class="sections" aria-label="Main sections">
+    
+    <section>
+      <div class="card" id="appointments" aria-labelledby="appt-head">
+        <div class="card-head">
+          <h2 id="appt-head" style="margin:0;font-size:16px">Appointments</h2>
+          <div class="small-muted">Upcoming & past</div>
+        </div>
+        <div class="card-body">
+          <table aria-describedby="appt-head">
+            <caption class="small-muted">Upcoming and recent appointments</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col">Doctor</th>
+                <th scope="col">Department</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Oct 12, 2025</td>
+                <td>10:30 AM</td>
+                <td>Dr. Priya N.</td>
+                <td>Cardiology</td>
+                <td><span class="status up">Upcoming</span></td>
+              </tr>
+              <tr>
+                <td>Sept 26, 2025</td>
+                <td>02:00 PM</td>
+                <td>Dr. Karthik</td>
+                <td>General</td>
+                <td><span class="status done">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Aug 14, 2025</td>
+                <td>11:00 AM</td>
+                <td>Dr. S. Rao</td>
+                <td>ENT</td>
+                <td><span class="status done">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card" id="reports" aria-labelledby="rep-head">
+        <div class="card-head">
+          <h3 id="rep-head" style="margin:0;font-size:15px">Recent Reports</h3>
+        </div>
+        <div class="card-body">
+          <p class="small-muted" style="margin:0">No new lab reports in the last 30 days.</p>
+        </div>
+      </div>
+    </section>
+
+   
+    <aside>
+      <div class="card profile-card" aria-labelledby="profile-head">
+        <h3 id="profile-head" style="margin:0">Patient Profile</h3>
+        <div class="profile-row"><span class="small-muted">Name</span><strong>Ahamed</strong></div>
+        <div class="profile-row"><span class="small-muted">Age</span><span>31</span></div>
+        <div class="profile-row"><span class="small-muted">Gender</span><span>Male</span></div>
+        <div class="profile-row"><span class="small-muted">Email</span><span>ahamed@example.com</span></div>
+        <div class="profile-row"><span class="small-muted">Phone</span><span>+91 98765 43210</span></div>
+        <div class="profile-row"><span class="small-muted">Doctor Assigned</span><span>Dr. Priya N.</span></div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="card" id="prescriptions" aria-labelledby="presc-head">
+        <div class="card-head">
+          <h3 id="presc-head" style="margin:0;font-size:15px">Prescriptions</h3>
+        </div>
+        <div class="card-body pres-list" role="list">
+          <div class="pres-item" role="listitem">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--accent-blue);color:#043839"><i class="fa-solid fa-capsules" aria-hidden="true"></i></div>
+              <div>
+                <div style="font-weight:700">Amoxicillin 500mg</div>
+                <div class="small-muted" style="font-size:13px">Dr. Karthik — 2 times a day — 7 days</div>
+              </div>
+            </div>
+            <div style="font-weight:700;font-size:13px">With food</div>
+          </div>
+
+          <div class="pres-item" role="listitem">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--accent-green);color:#043839"><i class="fa-solid fa-tablets" aria-hidden="true"></i></div>
+              <div>
+                <div style="font-weight:700">Metformin 500mg</div>
+                <div class="small-muted" style="font-size:13px">Dr. Priya — Once daily — 30 days</div>
+              </div>
+            </div>
+            <div style="font-weight:700;font-size:13px">After meal</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+
+  </div>
+</body>
+</html>
